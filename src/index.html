@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div id="app">
+      <form>
+        <div>
+          <p>Existing accounts:</p>
+          <div id="inputs"></div>
+          <button type="button" onclick="app.addAccount()">Add account</button>
+        </div>
+        <div>
+          <p>Amount to deposit:
+          <p>
+            <label
+              ><input type="number" id="deposit-amount" name="deposit-amount" value="7258" />
+              CHF</label
+            >
+          </p>
+          <div>
+            Max amounts for 2017:
+            <ul>
+              <li>Employed: 7'258 CHF</li>
+              <li>Self-employed: 36'288 CHF</li>
+            </ul>
+          </div>
+          <button type="submit">Calculate distribution</button>
+        </div>
+      </form>
+      <div>
+        Results:
+        <div id="chart" style="display: flex; flex-direction: row">
+          <div id="chart-labels" style="width: 20%">
+            <div>Current amount</div>
+            <div>Add</div>
+            <div>New amount</div>
+          </div>
+          <div id="chart-data" style="display: flex; flex-direction: row; width: 80%"></div>
+        </div>
+      </div>
+    </div>
+
+    <template id="input-row-template">
+      <div>
+        <label
+          >Amount <input type="number" min="0" value="0" step="0.01" name="account-value"
+        /></label>
+        <button type="button">-</button>
+      </div>
+    </template>
+
+    <template id="chart-data-column">
+      <div style="width: 20%; text-align: right">
+        <div class="current-amount"></div>
+        <div class="amount-to-add"></div>
+        <div class="new-total"></div>
+      </div>
+    </template>
+
+    <script type="module">
+      import App from "./main.js";
+      window.app = new App(document.getElementById("app"));
+    </script>
+  </body>
+</html>

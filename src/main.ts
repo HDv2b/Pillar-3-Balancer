@@ -1,0 +1,102 @@
+import distributeAmount from "./calculate.ts";
+
+class App {
+  #el: {
+    root: HTMLElement;
+    form: HTMLFormElement;
+    inputs: HTMLElement;
+    deposit: HTMLInputElement;
+    chartData: HTMLElement;
+  };
+
+  #templates: {
+    inputTemplate: HTMLTemplateElement;
+    chartDataColumn: HTMLTemplateElement;
+  };
+
+  MAX_ACCOUNTS = 5;
+  MIN_ACCOUNTS = 1;
+
+  #accounts: [{ amount: number }] = [this.#newAccount()];
+
+  constructor(el: HTMLElement) {
+    this.#el = {
+      root: el,
+      form: el.querySelector("form")!,
+      inputs: el.querySelector("#inputs")!,
+      deposit: el.querySelector("#deposit-amount")!,
+      chartData: el.querySelector("#chart-data")!,
+    };
+
+    this.#templates = {
+      inputTemplate: document.querySelector<HTMLTemplateElement>("#input-row-template")!,
+      chartDataColumn: document.querySelector<HTMLTemplateElement>("#chart-data-column")!,
+    };
+    const { accountValues, depositAmount } = this.#getUrl();
+
+    if (accountValues.length > 0) {
+      accountValues.forEach((value) => {
+        this.addAccount(value);
+      });
+    } else {
+      this.addAccount();
+    }
+
+    if (depositAmount > 0) {
+      this.#el.deposit.value = String(depositAmount);
+    }
+
+    if (depositAmount > 0 && accountValues.length > 0) {
+      const calculation = this.#calculate({ accountValues, depositAmount });
+      console.log(calculation);
+
+      for (let result of calculation) {
+        const fragment = this.#templates.chartDataColumn.content.cloneNode(
+          true,
+        ) as DocumentFragment;
+        const dataColumn = fragment.firstElementChild as HTMLElement;
+        dataColumn.querySelector(".current-amount")!.innerHTML = `${result.originalValue} chf`;
+        dataColumn.querySelector(".amount-to-add")!.innerHTML = `${result.add} chf`;
+        dataColumn.querySelector(".new-total")!.innerHTML = `${result.newValue} chf`;
+
+        this.#el.chartData.append(dataColumn);
+      }
+    }
+  }
+
+  #getUrl() {
+    const url = new URL(window.location.href);
+
+    const accountValues = url.searchParams.getAll("account-value").map(Number);
+    const depositAmount = Number(url.searchParams.get("deposit-amount"));
+
+    return { accountValues, depositAmount };
+  }
+
+  #newAccount(): { amount: number } {
+    return { amount: 0 };
+  }
+
+  protected addAccount(value = 0) {
+    if (this.#accounts.length <= this.MAX_ACCOUNTS) {
+      this.#accounts.push(this.#newAccount());
+      const fragment = this.#templates.inputTemplate.content.cloneNode(true) as DocumentFragment;
+      const newRow = fragment.firstElementChild as HTMLElement;
+      newRow.querySelector("input")?.setAttribute("value", String(value));
+
+      newRow.querySelector("button")?.addEventListener("click", () => {
+        if (this.#accounts.length > this.MIN_ACCOUNTS) {
+          newRow.remove();
+        }
+      });
+
+      this.#el.inputs.append(newRow);
+    }
+  }
+
+  #calculate({ accountValues, depositAmount }: { accountValues: number[]; depositAmount: number }) {
+    return distributeAmount(accountValues, depositAmount);
+  }
+}
+
+export default App;
