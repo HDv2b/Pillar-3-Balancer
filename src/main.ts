@@ -48,7 +48,6 @@ class App {
 
     if (depositAmount > 0 && accountValues.length > 0) {
       const calculation = this.#calculate({ accountValues, depositAmount });
-      console.log(calculation);
 
       for (let result of calculation) {
         const fragment = this.#templates.chartDataColumn.content.cloneNode(
