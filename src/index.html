@@ -2,47 +2,74 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Title</title>
+    <title>Pillar 3a balancer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pillar 3a balancer built by Hussein Duvigneau.">
   </head>
   <body>
-    <div id="app">
-      <form>
-        <div>
-          <p>Existing accounts:</p>
-          <div id="inputs"></div>
-          <button type="button" onclick="app.addAccount()">Add account</button>
-        </div>
-        <div>
-          <p>Amount to deposit:
-          <p>
-            <label
-              ><input type="number" id="deposit-amount" name="deposit-amount" value="7258" />
-              CHF</label
-            >
-          </p>
+    <header>
+      <h1>Pillar 3a Balancer</h1>
+    </header>
+
+    <div>
+      Enter your existing Pillar 3a account balances, and the amount you wish to deposit for the year. The calculator will tell you how much to deposit into each account in order to maintain an even spread.
+    </div>
+
+    <main>
+      <div id="app">
+        <form>
           <div>
-            Max amounts for 2017:
-            <ul>
-              <li>Employed: 7'258 CHF</li>
-              <li>Self-employed: 36'288 CHF</li>
-            </ul>
+            <p>Existing accounts:</p>
+            <div id="inputs"></div>
+            <button type="button" onclick="app.addAccount()">Add account</button>
           </div>
-          <button type="submit">Calculate distribution</button>
-        </div>
-      </form>
-      <div>
-        Results:
-        <div id="chart" style="display: flex; flex-direction: row">
-          <div id="chart-labels" style="width: 20%">
-            <div>Current amount</div>
-            <div>Add</div>
-            <div>New amount</div>
+          <div>
+            <p>Amount to deposit:
+            <p>
+              <label
+                ><input type="number" id="deposit-amount" name="deposit-amount" value="7258" />
+                CHF</label
+              >
+            </p>
+            <div>
+              Max amounts for 2017:
+              <ul>
+                <li>Employed: 7'258 CHF</li>
+                <li>Self-employed: 36'288 CHF</li>
+              </ul>
+            </div>
+            <button type="submit">Calculate distribution</button>
           </div>
-          <div id="chart-data" style="display: flex; flex-direction: row; width: 80%"></div>
+        </form>
+        <div>
+          Results:
+          <div id="chart" style="display: flex; flex-direction: row">
+            <div id="chart-labels" style="width: 20%">
+              <div>Current amount</div>
+              <div>Add</div>
+              <div>New amount</div>
+            </div>
+            <div id="chart-data" style="display: flex; flex-direction: row; width: 80%"></div>
+          </div>
         </div>
       </div>
+    </main>
+
+    <div>
+      Why might you want to keep your pillar 3a accounts balanced?
+      <ul>
+        <li>Avoid progressive tax spikes: Larger amounts will be subject to higher tax. Keeping the savings spread evenly will reduce the overall tax paid on withdrawals.</li>
+        <li>Staggered withdrawals: You cannot make partial withdrawals. Spreading your savings will set you up for a spread out withdrawal timeline.</li>
+      </ul>
+      <p>Your mileage may vary (significantly!) based on your canton tax laws.</p>
+      <p>Your mileage may vary (significantly!) depending on your bank and their fees. This strategy is better suited for Viac, Finpension, TrueWealth, and not for traditional banks.</p>
+      <p>This is not financial advice. Do what you want with your own research. If you do decide to keep your Pillar 3a accounts evenly balanced, this is the calculator for you.</p>
     </div>
+
+    <footer>
+      <p>Built by <a href="https://hdv.dev">Hussein Duvigneau</a></p>
+      <a href="https://github.com/HDv2b/Pillar-3-Balancer">View source on GitHub</a>
+    </footer>
 
     <template id="input-row-template">
       <div>
