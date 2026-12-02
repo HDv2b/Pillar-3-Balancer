@@ -85,18 +85,28 @@
               >
             </p>
             <div>
-              Max amounts for 2027:
-              <ul>
-                <li onclick="app.setDeposit(7373)">Employed: 7'373 CHF</li>
-                <li onclick="app.setDeposit(36864)">Self-employed: 36'864 CHF</li>
-              </ul>
-            </div>
-            <div>
-              Max amounts for 2025 - 2026:
-              <ul>
-                <li onclick="app.setDeposit(7258)">Employed: 7'258 CHF</li>
-                <li onclick="app.setDeposit(36288)">Self-employed: 36'288 CHF</li>
-              </ul>
+              <p>Use max amounts for year:</p>
+              <table>
+                <thead>
+                  <tr>
+                    <td></td>
+                    <td>Employed</td>
+                    <td>Self-Employed</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2025-26</td>
+                    <td onclick="app.setDeposit(7258)">7'258 CHF</td>
+                    <td onclick="app.setDeposit(36288)">36'288 CHF</td>
+                  </tr>
+                  <tr>
+                    <td>2027</td>
+                    <td onclick="app.setDeposit(7373)">7'373 CHF</td>
+                    <td onclick="app.setDeposit(36864)">36'864 CHF</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
             <button type="submit">Calculate distribution</button>
           </div>
