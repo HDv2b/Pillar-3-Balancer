@@ -11,15 +11,68 @@
       <h1>Pillar 3a Balancer</h1>
     </header>
 
-    <div>
-      Enter your existing Pillar 3a account balances, and the amount you wish to deposit for the year. The calculator will tell you how much to deposit into each account in order to maintain an even spread.
-    </div>
+    <details>
+      <summary>How to use</summary>
+      <p>
+        Enter your existing Pillar 3a account balances, and the amount you wish to deposit for the
+        year. The calculator will tell you how much to deposit into each account in order to
+        maintain an even spread.
+      </p>
+    </details>
+
+    <details>
+      <summary>Why to use</summary>
+      <p>
+        It's common advice to have the legal maximum of five Pillar 3a accounts open by the time you
+        retire. But why might you want to keep your pillar 3a accounts balanced?
+      </p>
+      <p>
+        Remembering that you must cash out entire accounts at once and can't make partial
+        withdrawals:
+      </p>
+      <ul>
+        <li>
+          Avoid progressive tax spikes: Larger withdrawals will be subject to higher tax rates.
+          Keeping the savings spread evenly will reduce the overall tax paid on withdrawals.
+        </li>
+        <li>
+          Staggered withdrawals: Balancing your savings will set you up for an evenly distributed
+          withdrawal timeline.
+        </li>
+      </ul>
+      <p>Your mileage may vary (significantly!) based on:</p>
+      <ul>
+        <li>
+          Your local canton's tax system: Some cantons (Zurich) reward this strategy, others
+          (Neuchâtel) diminish it.
+        </li>
+        <li>
+          Your bank's fees: This strategy works best for digital providers such as Viac, Finpension,
+          or TrueWealth that charge a flat percentage fee. Traditional banks charge fees per
+          account, making it better to "fill up" each pillar (30-50k) before opening the next.
+        </li>
+      </ul>
+      <p>
+        Speak to a financial advisor if unsure whether this strategy will work for you. See
+        disclaimer below.
+      </p>
+    </details>
+
+    <details>
+      <summary>Disclaimer</summary>
+      <p>
+        This is not financial advice. Do what you want with your own research. If you speak with an
+        advisor or otherwise decide for yourself to keep your Pillar 3a accounts evenly balanced,
+        this is the calculator for you, but also feel free to check the math!
+      </p>
+    </details>
 
     <main>
       <div id="app">
         <form>
           <div>
-            <p>Existing accounts:</p>
+            <h2>Existing accounts</h2>
+            <p>List your accounts with existing balances.</p>
             <ol id="inputs"></ol>
             <button type="button" onclick="app.addAccount()">Add account</button>
           </div>
@@ -62,17 +115,6 @@
       </div>
     </main>
 
-    <div>
-      Why might you want to keep your pillar 3a accounts balanced?
-      <ul>
-        <li>Avoid progressive tax spikes: Larger amounts will be subject to higher tax. Keeping the savings spread evenly will reduce the overall tax paid on withdrawals.</li>
-        <li>Staggered withdrawals: You cannot make partial withdrawals. Spreading your savings will set you up for a spread out withdrawal timeline.</li>
-      </ul>
-      <p>Your mileage may vary (significantly!) based on your canton tax laws.</p>
-      <p>Your mileage may vary (significantly!) depending on your bank and their fees. This strategy is better suited for Viac, Finpension, TrueWealth, and not for traditional banks.</p>
-      <p>This is not financial advice. Do what you want with your own research. If you do decide to keep your Pillar 3a accounts evenly balanced, this is the calculator for you.</p>
-    </div>
-
     <footer>
       <p>
         Max privacy: All calculations handled in your browser. No data to sent or stored elsewhere.
@@ -96,6 +138,11 @@
         <div class="amount-to-add"></div>
         <div class="new-total"></div>
       </div>
+    </template>
+
+    <template>
+      <p>Tip: You might benefit by opening all 5 accounts already.</p>
+      <button>Run scenario</button>
     </template>
 
     <script type="module">
