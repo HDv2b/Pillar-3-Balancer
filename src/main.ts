@@ -17,7 +17,7 @@ class App {
   MAX_ACCOUNTS = 5;
   MIN_ACCOUNTS = 1;
 
-  #accounts: [{ amount: number }] = [this.#newAccount()];
+  #accountsCount = 0;
 
   constructor(el: HTMLElement) {
     this.#el = {
@@ -72,20 +72,17 @@ class App {
     return { accountValues, depositAmount };
   }
 
-  #newAccount(): { amount: number } {
-    return { amount: 0 };
-  }
-
   protected addAccount(value = 0) {
-    if (this.#accounts.length <= this.MAX_ACCOUNTS) {
-      this.#accounts.push(this.#newAccount());
+    this.#accountsCount++;
+    if (this.#accountsCount <= this.MAX_ACCOUNTS) {
       const fragment = this.#templates.inputTemplate.content.cloneNode(true) as DocumentFragment;
       const newRow = fragment.firstElementChild as HTMLElement;
       newRow.querySelector("input")?.setAttribute("value", String(value));
 
       newRow.querySelector("button")?.addEventListener("click", () => {
-        if (this.#accounts.length > this.MIN_ACCOUNTS) {
+        if (this.#accountsCount > this.MIN_ACCOUNTS) {
           newRow.remove();
+          this.#accountsCount--;
         }
       });
 
