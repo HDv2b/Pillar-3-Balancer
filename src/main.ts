@@ -93,6 +93,10 @@ class App {
     }
   }
 
+  protected setDeposit(value = 0) {
+    this.#el.deposit.value = String(value);
+  }
+
   #calculate({ accountValues, depositAmount }: { accountValues: number[]; depositAmount: number }) {
     return distributeAmount(accountValues, depositAmount);
   }
