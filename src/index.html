@@ -5,6 +5,64 @@
     <title>Pillar 3a balancer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Pillar 3a balancer built by Hussein Duvigneau." />
+    <style>
+      .hidden {
+        display: none;
+      }
+
+      .chart-container {
+        display: flex; flex-direction: row
+      }
+
+      .chart-labels {
+        width: 20%;
+      }
+
+      .chart-data {
+        display: flex;
+        flex-direction: row;
+        width: 80%
+      }
+
+      .chart-data-column {
+        width: 20%;
+        text-align: right
+      }
+
+      .chart-bar {
+        width: 60%;
+        height: 100px;
+        background-color: lightgray;
+        display: flex;
+        align-items: flex-end;
+        flex-direction: column-reverse;
+      }
+
+      .chart-bar-to-add {
+        width: 100%;
+        height: calc(var(--amount-to-add) * 100%);
+        background-color: red;
+        animation: grow-bar 0.6s ease-out;
+      }
+
+      .chart-bar-current{
+        width: 100%;
+        height: calc(var(--current-amount) * 100%);
+        background-color: gold;
+        animation: grow-bar 0.6s ease-out 1s backwards;
+      }
+
+      @keyframes grow-bar {
+        from {
+          height: 0;
+        }
+      }
+
+      .chart-bar-current {
+
+      }
+
+    </style>
   </head>
   <body>
     <header>
@@ -77,7 +135,11 @@
             <button type="button" onclick="app.addAccount()">Add account</button>
           </div>
           <div>
-            <p>Amount to deposit:
+            <h2>Deposit</h2>
+            <p>
+              Enter the amount you want to deposit. To prefill with the maximum, click on an amount
+              on the table below.
+            </p>
             <p>
               <label
                 ><input type="number" id="deposit-amount" name="deposit-amount" value="7258" />
@@ -111,15 +173,16 @@
             <button type="submit">Calculate distribution</button>
           </div>
         </form>
-        <div>
-          Results:
-          <div id="chart" style="display: flex; flex-direction: row">
-            <div id="chart-labels" style="width: 20%">
+
+        <div id="results" class="hidden">
+          <h2>Results</h2>
+          <div id="chart" class="chart-container">
+            <div id="chart-labels" class="chart-labels">
               <div>Current amount</div>
               <div>Add</div>
               <div>New amount</div>
             </div>
-            <div id="chart-data" style="display: flex; flex-direction: row; width: 80%"></div>
+            <div id="chart-data" class="chart-data"></div>
           </div>
         </div>
       </div>
@@ -143,7 +206,11 @@
     </template>
 
     <template id="chart-data-column">
-      <div style="width: 20%; text-align: right">
+      <div class="chart-data-column">
+        <div class="chart-bar">
+          <div class="chart-bar-to-add"></div>
+          <div class="chart-bar-current"></div>
+        </div>
         <div class="current-amount"></div>
         <div class="amount-to-add"></div>
         <div class="new-total"></div>

@@ -7,6 +7,7 @@ class App {
     inputs: HTMLElement;
     deposit: HTMLInputElement;
     chartData: HTMLElement;
+    results: HTMLElement;
   };
 
   #templates: {
@@ -26,6 +27,7 @@ class App {
       inputs: el.querySelector("#inputs")!,
       deposit: el.querySelector("#deposit-amount")!,
       chartData: el.querySelector("#chart-data")!,
+      results: el.querySelector("#results")!,
     };
 
     this.#templates = {
@@ -49,6 +51,8 @@ class App {
     if (depositAmount > 0 && accountValues.length > 0) {
       const calculation = this.#calculate({ accountValues, depositAmount });
 
+      const highestNewTotal = calculation.sort((a,b) => b.newValue - a.newValue)[0].newValue;
+
       for (let result of calculation) {
         const fragment = this.#templates.chartDataColumn.content.cloneNode(
           true,
@@ -57,9 +61,13 @@ class App {
         dataColumn.querySelector(".current-amount")!.innerHTML = `${result.originalValue} chf`;
         dataColumn.querySelector(".amount-to-add")!.innerHTML = `${result.add} chf`;
         dataColumn.querySelector(".new-total")!.innerHTML = `${result.newValue} chf`;
+        dataColumn.querySelector(".chart-bar-current")!.setAttribute("style", `--current-amount: ${result.originalValue / highestNewTotal}`);
+        dataColumn.querySelector(".chart-bar-to-add")!.setAttribute("style", `--amount-to-add: ${result.add / highestNewTotal}`);
 
         this.#el.chartData.append(dataColumn);
       }
+
+      this.#el.results.classList.remove("hidden");
     }
   }
 
