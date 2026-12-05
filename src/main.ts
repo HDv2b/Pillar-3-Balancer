@@ -51,7 +51,7 @@ class App {
     if (depositAmount > 0 && accountValues.length > 0) {
       const calculation = this.#calculate({ accountValues, depositAmount });
 
-      const highestNewTotal = calculation.sort((a,b) => b.newValue - a.newValue)[0].newValue;
+      const highestNewTotal = [...calculation].sort((a,b) => b.newValue - a.newValue)[0].newValue;
 
       for (let result of calculation) {
         const fragment = this.#templates.chartDataColumn.content.cloneNode(
