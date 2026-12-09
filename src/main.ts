@@ -51,18 +51,28 @@ class App {
     if (depositAmount > 0 && accountValues.length > 0) {
       const calculation = this.#calculate({ accountValues, depositAmount });
 
-      const highestNewTotal = [...calculation].sort((a,b) => b.newValue - a.newValue)[0].newValue;
+      const highestNewTotal = [...calculation].sort((a, b) => b.newValue - a.newValue)[0].newValue;
+
+      const target = Math.max(...calculation
+        .filter(account => account.add > 0)
+        .map(account => account.newValue));
+
+      this.#el.results.querySelector('#target-balance')!.innerHTML = `${target.toLocaleString()} CHF`
 
       for (let result of calculation) {
         const fragment = this.#templates.chartDataColumn.content.cloneNode(
           true,
         ) as DocumentFragment;
         const dataColumn = fragment.firstElementChild as HTMLElement;
-        dataColumn.querySelector(".current-amount")!.innerHTML = `${result.originalValue} chf`;
-        dataColumn.querySelector(".amount-to-add")!.innerHTML = `${result.add} chf`;
-        dataColumn.querySelector(".new-total")!.innerHTML = `${result.newValue} chf`;
-        dataColumn.querySelector(".chart-bar-current")!.setAttribute("style", `--current-amount: ${result.originalValue / highestNewTotal}`);
-        dataColumn.querySelector(".chart-bar-to-add")!.setAttribute("style", `--amount-to-add: ${result.add / highestNewTotal}`);
+        dataColumn.querySelector(".current-amount")!.innerHTML = `${result.originalValue.toLocaleString()}`;
+        dataColumn.querySelector(".amount-to-add")!.innerHTML = `${result.add.toLocaleString()}`;
+        dataColumn.querySelector(".new-total")!.innerHTML = `${result.newValue.toLocaleString()}`;
+        dataColumn
+          .querySelector(".chart-bar-current")!
+          .setAttribute("style", `--current-amount: ${result.originalValue / highestNewTotal}`);
+        dataColumn
+          .querySelector(".chart-bar-to-add")!
+          .setAttribute("style", `--amount-to-add: ${result.add / highestNewTotal}`);
 
         this.#el.chartData.append(dataColumn);
       }
@@ -85,7 +95,11 @@ class App {
     if (this.#accountsCount <= this.MAX_ACCOUNTS) {
       const fragment = this.#templates.inputTemplate.content.cloneNode(true) as DocumentFragment;
       const newRow = fragment.firstElementChild as HTMLElement;
-      newRow.querySelector("input")?.setAttribute("value", String(value));
+      const newInput = newRow.querySelector("input");
+      if (!newInput) {
+        throw "Input not found";
+      }
+      newInput.setAttribute("value", String(value));
 
       newRow.querySelector("button")?.addEventListener("click", () => {
         if (this.#accountsCount > this.MIN_ACCOUNTS) {

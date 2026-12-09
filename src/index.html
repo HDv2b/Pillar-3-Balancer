@@ -5,177 +5,178 @@
     <title>Pillar 3a balancer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Pillar 3a balancer built by Hussein Duvigneau." />
-    <style>
-      .hidden {
-        display: none;
-      }
-
-      .chart-container {
-        display: flex; flex-direction: row
-      }
-
-      .chart-labels {
-        width: 20%;
-      }
-
-      .chart-data {
-        display: flex;
-        flex-direction: row;
-        width: 80%
-      }
-
-      .chart-data-column {
-        width: 20%;
-        text-align: right
-      }
-
-      .chart-bar {
-        width: 60%;
-        height: 100px;
-        background-color: lightgray;
-        display: flex;
-        align-items: flex-end;
-        flex-direction: column-reverse;
-      }
-
-      .chart-bar-to-add {
-        width: 100%;
-        height: calc(var(--amount-to-add) * 100%);
-        background-color: red;
-        animation: grow-bar 0.6s ease-out;
-      }
-
-      .chart-bar-current{
-        width: 100%;
-        height: calc(var(--current-amount) * 100%);
-        background-color: gold;
-        animation: grow-bar 0.6s ease-out 1s backwards;
-      }
-
-      @keyframes grow-bar {
-        from {
-          height: 0;
-        }
-      }
-
-      .chart-bar-current {
-
-      }
-
-    </style>
+    <!--    <link rel="preconnect" href="https://fonts.googleapis.com">-->
+    <!--    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>-->
+    <!--    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">-->
+    <link rel="stylesheet" href="styles/main.css" />
   </head>
   <body>
     <header>
       <h1>Pillar 3a Balancer</h1>
+      <p class="privacy-summary">100% Browser-Based Privacy</p>
+
+      <details>
+        <summary>How to use</summary>
+        <p>
+          Enter your existing Pillar 3a account balances, and the amount you wish to deposit for the
+          year. The calculator will tell you how much to deposit into each account in order to
+          maintain an even spread.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why to use</summary>
+        <p>
+          It's common advice to have the legal maximum of five Pillar 3a accounts open by the time
+          you retire. But why might you want to keep your pillar 3a accounts balanced?
+        </p>
+        <p>
+          Remembering that you must cash out entire accounts at once and can't make partial
+          withdrawals:
+        </p>
+        <ul>
+          <li>
+            Avoid progressive tax spikes: Larger withdrawals will be subject to higher tax rates.
+            Keeping the savings spread evenly will reduce the overall tax paid on withdrawals.
+          </li>
+          <li>
+            Staggered withdrawals: Balancing your savings will set you up for an evenly distributed
+            withdrawal timeline.
+          </li>
+        </ul>
+        <p>Your mileage may vary (significantly!) based on:</p>
+        <ul>
+          <li>
+            Your local canton's tax system: Some cantons (Zurich) reward this strategy, others
+            (Neuchâtel) diminish it.
+          </li>
+          <li>
+            Your bank's fees: This strategy works best for digital providers such as Viac,
+            Finpension, or TrueWealth that charge a flat percentage fee. Traditional banks charge
+            fees per account, making it better to "fill up" each pillar (30-50k) before opening the
+            next.
+          </li>
+        </ul>
+        <p>
+          Speak to a financial advisor if unsure whether this strategy will work for you. See
+          disclaimer below.
+        </p>
+      </details>
+
+      <details>
+        <summary>Disclaimer</summary>
+        <p>
+          This is not financial advice. Do what you want with your own research. If you speak with
+          an advisor or otherwise decide for yourself to keep your Pillar 3a accounts evenly
+          balanced, this is the calculator for you, but also feel free to check the math!
+        </p>
+      </details>
     </header>
-
-    <details>
-      <summary>How to use</summary>
-      <p>
-        Enter your existing Pillar 3a account balances, and the amount you wish to deposit for the
-        year. The calculator will tell you how much to deposit into each account in order to
-        maintain an even spread.
-      </p>
-    </details>
-
-    <details>
-      <summary>Why to use</summary>
-      <p>
-        It's common advice to have the legal maximum of five Pillar 3a accounts open by the time you
-        retire. But why might you want to keep your pillar 3a accounts balanced?
-      </p>
-      <p>
-        Remembering that you must cash out entire accounts at once and can't make partial
-        withdrawals:
-      </p>
-      <ul>
-        <li>
-          Avoid progressive tax spikes: Larger withdrawals will be subject to higher tax rates.
-          Keeping the savings spread evenly will reduce the overall tax paid on withdrawals.
-        </li>
-        <li>
-          Staggered withdrawals: Balancing your savings will set you up for an evenly distributed
-          withdrawal timeline.
-        </li>
-      </ul>
-      <p>Your mileage may vary (significantly!) based on:</p>
-      <ul>
-        <li>
-          Your local canton's tax system: Some cantons (Zurich) reward this strategy, others
-          (Neuchâtel) diminish it.
-        </li>
-        <li>
-          Your bank's fees: This strategy works best for digital providers such as Viac, Finpension,
-          or TrueWealth that charge a flat percentage fee. Traditional banks charge fees per
-          account, making it better to "fill up" each pillar (30-50k) before opening the next.
-        </li>
-      </ul>
-      <p>
-        Speak to a financial advisor if unsure whether this strategy will work for you. See
-        disclaimer below.
-      </p>
-    </details>
-
-    <details>
-      <summary>Disclaimer</summary>
-      <p>
-        This is not financial advice. Do what you want with your own research. If you speak with an
-        advisor or otherwise decide for yourself to keep your Pillar 3a accounts evenly balanced,
-        this is the calculator for you, but also feel free to check the math!
-      </p>
-    </details>
 
     <main>
       <div id="app">
         <form>
-          <div>
-            <h2>Existing accounts</h2>
-            <p>List your accounts with existing balances.</p>
-            <ol id="inputs"></ol>
-            <button type="button" onclick="app.addAccount()">Add account</button>
-          </div>
-          <div>
-            <h2>Deposit</h2>
-            <p>
-              Enter the amount you want to deposit. To prefill with the maximum, click on an amount
-              on the table below.
-            </p>
-            <p>
-              <label
-                ><input type="number" id="deposit-amount" name="deposit-amount" value="7258" />
-                CHF</label
-              >
-            </p>
-            <div>
+          <div class="card existing-accounts-container">
+            <div class="card-header">
+              <h2 class="card-title">1. Existing Accounts &amp; Deposit</h2>
+              <p class="instruction">List your accounts with existing balances.</p>
+            </div>
+            <ol id="inputs" class="inputs"></ol>
+            <div class="card-content">
+              <button class="add-account-button" type="button" onclick="app.addAccount()">
+                + Add account
+              </button>
+            </div>
+            <div class="card-content">
+              <label class="deposit-amount-container">
+                <span>Deposit Amount</span>
+                <span class="currency-input-wrapper">
+                  <label>
+                    <span class="currency-label">CHF</span>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      id="deposit-amount"
+                      name="deposit-amount"
+                      value="7258"
+                    />
+                  </label>
+                </span>
+              </label>
+            </div>
+
+            <div class="card-content">
               <p>Use max amounts for year:</p>
-              <table>
+              <table class="prefill-deposit-table">
                 <thead>
                   <tr>
-                    <td></td>
-                    <td>Employed</td>
-                    <td>Self-Employed</td>
+                    <th>Year</th>
+                    <th>Employed</th>
+                    <th>Self-Employed</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>2025-26</td>
-                    <td onclick="app.setDeposit(7258)">7'258 CHF</td>
-                    <td onclick="app.setDeposit(36288)">36'288 CHF</td>
+                    <td>
+                      <button
+                        type="button"
+                        onclick="app.setDeposit(7258)"
+                        class="prefill-deposit-button"
+                      >
+                        7'258 CHF
+                      </button>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        onclick="app.setDeposit(36288)"
+                        class="prefill-deposit-button"
+                      >
+                        36'288 CHF
+                      </button>
+                    </td>
                   </tr>
                   <tr>
                     <td>2027</td>
-                    <td onclick="app.setDeposit(7373)">7'373 CHF</td>
-                    <td onclick="app.setDeposit(36864)">36'864 CHF</td>
+                    <td>
+                      <button
+                        type="button"
+                        onclick="app.setDeposit(7373)"
+                        class="prefill-deposit-button"
+                      >
+                        7'373 CHF
+                      </button>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        onclick="app.setDeposit(36864)"
+                        class="prefill-deposit-button"
+                      >
+                        36'864 CHF
+                      </button>
+                    </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <button type="submit">Calculate distribution</button>
+            <div class="card-footer">
+              <button type="submit" class="btn-primary btn-full-width">
+                Calculate Distribution
+              </button>
+            </div>
           </div>
         </form>
 
-        <div id="results" class="hidden">
-          <h2>Results</h2>
+        <div id="results" class="card hidden">
+          <div class="card-header">
+            <h2 class="card-title">2. Balanced Results</h2>
+          </div>
+          <div class="card-content target-balance-container">
+            Target Balance: <span id="target-balance" class="target-balance"></span>
+          </div>
           <div id="chart" class="chart-container">
             <div id="chart-labels" class="chart-labels">
               <div>Current amount</div>
@@ -198,18 +199,23 @@
 
     <template id="input-row-template">
       <li>
-        <label
-          >Amount <input type="number" min="0" value="0" step="0.01" name="account-value"
-        /></label>
-        <button type="button">-</button>
+        <span class="account-row-wrapper">
+          <span class="currency-input-wrapper">
+            <label>
+              <span class="currency-label">CHF</span>
+              <input type="number" min="0" value="0" step="0.01" name="account-value" />
+            </label>
+          </span>
+          <button type="button" class="remove-account-button">&#10005;</button>
+        </span>
       </li>
     </template>
 
     <template id="chart-data-column">
       <div class="chart-data-column">
         <div class="chart-bar">
-          <div class="chart-bar-to-add"></div>
           <div class="chart-bar-current"></div>
+          <div class="chart-bar-to-add"></div>
         </div>
         <div class="current-amount"></div>
         <div class="amount-to-add"></div>

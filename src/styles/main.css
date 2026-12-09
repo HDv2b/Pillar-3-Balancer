@@ -1,0 +1,419 @@
+/* CSS reset from https://www.joshwcomeau.com/css/custom-css-reset/ */
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+/* End of reset */
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+}
+
+:root {
+  /* Surfaces */
+  --bg-page: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-input: #ffffff;
+
+  /* Text */
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-on-accent: #ffffff;
+
+  /* Brand & Chart Accents */
+  --accent-primary: #157f66; /* Primary button & "Added Deposit" bar */
+  --accent-primary-hover: #116652;
+  --accent-secondary: #475569; /* "Existing Balance" bar */
+
+  /* Borders & Lines */
+  --border-color: #cbd5e1;
+  --gridline-color: #e2e8f0;
+
+  /* Destructive / Remove Button */
+  --danger-bg: #fee2e2;
+  --danger-text: #dc2626;
+  --danger-bg-hover: #fecaca;
+}
+
+/* Automatic Dark Mode (or manual via <html data-theme="dark">) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Surfaces */
+    --bg-page: #0b1120;
+    --bg-card: #1e293b;
+    --bg-subtle: #0f172a;
+    --bg-input: #0f172a;
+
+    /* Text */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-on-accent: #ffffff;
+
+    /* Brand & Chart Accents */
+    --accent-primary: #10b981; /* Brighter emerald for dark contrast */
+    --accent-primary-hover: #059669;
+    --accent-secondary: #64748b; /* Lighter slate for existing bar */
+
+    /* Borders & Lines */
+    --border-color: #334155;
+    --gridline-color: #1e293b;
+
+    /* Destructive / Remove Button */
+    --danger-bg: rgba(239, 68, 68, 0.15);
+    --danger-text: #f87171;
+    --danger-bg-hover: rgba(239, 68, 68, 0.25);
+  }
+}
+
+[data-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-card: #1e293b;
+  --bg-subtle: #0f172a;
+  --bg-input: #0f172a;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-on-accent: #ffffff;
+  --accent-primary: #10b981;
+  --accent-primary-hover: #059669;
+  --accent-secondary: #64748b;
+  --border-color: #334155;
+  --gridline-color: #1e293b;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --danger-text: #f87171;
+  --danger-bg-hover: rgba(239, 68, 68, 0.25);
+}
+
+/* Example Usage */
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  /*padding: 1em;*/
+  margin: 0.5em 0;
+
+  .card-header,
+  .card-content,
+  .card-footer {
+    padding: 0.5em;
+  }
+
+  .card-header,
+  .card-content {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .card-title {
+    margin: 0;
+  }
+
+  p {
+    padding-bottom: 0.5em;
+  }
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--accent-secondary);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 8px;
+}
+
+body {
+  margin: 0.5em;
+  /*font-family: "Roboto", sans-serif;*/
+  /*font-optical-sizing: auto;*/
+  /*font-style: normal;*/
+  /*font-variation-settings: "width" 100;*/
+
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+
+  max-width: 500px;
+  margin-left: calc(50% - 250px);
+}
+
+h2 {
+  margin: 0.5em 0;
+}
+
+.currency-input-wrapper {
+  display: inline-block;
+  border: var(--border-color) 1px solid;
+  border-radius: 8px;
+  margin-left: 0.5em;
+  .currency-label {
+    display: inline-block;
+    color: var(--text-secondary);
+    padding: 0.5em;
+    border-right: var(--border-color) 1px solid;
+  }
+  input {
+    border: none;
+    background: none;
+  }
+}
+
+header {
+  .privacy-summary {
+    border: var(--border-color) 1px solid;
+    border-radius: 8px;
+    width: fit-content;
+    padding: 0.1em 0.4em;
+  }
+
+  details {
+    border: var(--border-color) 1px solid;
+    border-radius: 8px;
+    padding: 0.1em 0.4em;
+    margin: 0.5em 0;
+  }
+}
+
+.existing-accounts-container {
+  ol.inputs {
+    width: 100%;
+    padding-left: 0;
+    list-style: none; /* Removes default marker so we can align with flexbox */
+    counter-reset: account-counter; /* Initializes the automatic numbering */
+    li {
+      display: flex;
+      align-items: center; /* Vertically centers the number, input, and button */
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.5em;
+      border-bottom: var(--border-color) 1px solid;
+      counter-increment: account-counter; /* Increments number for each <li> */
+      &::before {
+        content: counter(account-counter) ".";
+        color: var(--text-secondary);
+        min-width: 1.5rem; /* Keeps all input boxes aligned vertically */
+        margin-right: 0.5em;
+      }
+      .currency-input-wrapper {
+        flex: 1;
+      }
+    }
+    .account-row-wrapper {
+      flex: 1;
+      /*width: 100%;*/
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+  }
+  .remove-account-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+    border: none;
+    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+    height: calc(1lh + 1em + 2px);
+    &:hover {
+      background-color: var(--danger-bg-hover);
+    }
+  }
+  .add-account-button {
+    width: 100%;
+    padding: 0.5em;
+    background: none;
+    border: var(--border-color) 1px solid;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.chart-container {
+  display: flex;
+  flex-direction: row;
+}
+
+.chart-labels {
+  width: 20%;
+}
+
+.chart-data {
+  display: flex;
+  flex-direction: row;
+  width: 80%;
+}
+
+.chart-data-column {
+  width: 20%;
+  text-align: right;
+}
+
+.chart-bar {
+  width: 60%;
+  height: 100px;
+  background-color: lightgray;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column-reverse;
+}
+
+.chart-bar-to-add {
+  width: 100%;
+  height: calc(var(--amount-to-add) * 100%);
+  background-color: var(--accent-primary);
+  animation: grow-bar 0.6s ease-out 1s backwards;
+}
+
+.chart-bar-current {
+  width: 100%;
+  height: calc(var(--current-amount) * 100%);
+  background-color: var(--accent-secondary);
+  animation: grow-bar 0.6s ease-out ;
+}
+
+.deposit-amount-container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prefill-deposit-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  th {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+  }
+  td {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--gridline-color);
+  }
+  th,
+  td {
+    padding: 0.5em;
+    &:first-child {
+      text-align: left;
+    }
+  }
+  tr:last-of-type {
+    td {
+      border-bottom: none;
+    }
+  }
+}
+
+.prefill-deposit-button {
+  width: 100%;
+  border: 1px solid var(--border-color);
+}
+
+.btn-full-width {
+  width: 100%;
+  padding: 0.5em;
+}
+
+@keyframes grow-bar {
+  from {
+    height: 0;
+  }
+}
+
+.chart-bar-current {
+}
+
+.target-balance-container {
+  background-color: var(--bg-subtle);
+}
+
+.target-balance {
+  font-weight: bold;
+}
